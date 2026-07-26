@@ -1,0 +1,362 @@
+[
+  {
+    "id": "ticket-001",
+    "category": "refund_return",
+    "priority": "medium",
+    "customer_issue": "Customer wanted to return electronics headphones after 20 days (outside 15-day window). Product was working fine, customer just didn't like the sound quality.",
+    "resolution": "Politely explained the 15-day return policy for electronics. Offered store credit worth 15% of the product value as a goodwill gesture. Customer accepted store credit.",
+    "agent_notes": "Customer was initially upset but calmed down after the store credit offer. No escalation needed.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-002",
+    "category": "refund_return",
+    "priority": "high",
+    "customer_issue": "Customer received defective wireless earbuds (left earbud not working) 25 days after purchase. Outside the 15-day electronics return window.",
+    "resolution": "Since the product was defective, the standard return window exception applied. Processed a full refund and arranged free pickup of the defective product. Also provided a 10% discount coupon for next purchase.",
+    "agent_notes": "Defective products are eligible for return regardless of return window. Customer was happy with the resolution.",
+    "outcome": "refund_approved"
+  },
+  {
+    "id": "ticket-003",
+    "category": "order_status",
+    "priority": "high",
+    "customer_issue": "Customer's order was 5 days past estimated delivery date. Tracking showed 'in transit' for 4 days with no movement. Customer was very frustrated.",
+    "resolution": "Contacted logistics partner and identified the package was stuck at a sorting facility. Arranged expedited re-routing. Provided customer with updated ETA and a ₹200 discount coupon for the delay. Package delivered next day.",
+    "agent_notes": "Always escalate if delay exceeds 3 days. Proactive communication is key.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-004",
+    "category": "complaint",
+    "priority": "critical",
+    "customer_issue": "Customer threatened legal action because they received a completely different product (ordered headphones, received a water bottle). Customer was extremely angry.",
+    "resolution": "Immediately escalated to senior support. Processed emergency replacement with same-day dispatch. Full refund initiated for inconvenience plus ₹500 store credit. Free pickup arranged for wrong item. Personal apology call from team lead.",
+    "agent_notes": "Wrong item delivery is a CRITICAL issue. Always escalate immediately. Customer's anger was completely justified.",
+    "outcome": "escalated_to_human"
+  },
+  {
+    "id": "ticket-005",
+    "category": "refund_return",
+    "priority": "medium",
+    "customer_issue": "Customer wanted to return a jacket after 28 days. Within 30-day clothing return window but the jacket had been worn multiple times and tags were removed.",
+    "resolution": "Explained that items must be in original condition with tags. Since tags were removed, a full refund couldn't be processed. Offered 50% refund as store credit as a compromise. Customer accepted.",
+    "agent_notes": "Always check product condition. Missing tags = partial refund at best. Be empathetic but firm on policy.",
+    "outcome": "partial_refund"
+  },
+  {
+    "id": "ticket-006",
+    "category": "product_question",
+    "priority": "low",
+    "customer_issue": "Customer asked if the Sony WH-1000XM5 headphones are good for gym use and if they're sweatproof.",
+    "resolution": "Provided detailed information: the headphones are not designed for heavy gym use as they're over-ear and not sweat-resistant. Recommended the boAt Airdopes 141 (IPX4 water resistant) as a better gym alternative at a much lower price point.",
+    "agent_notes": "Product comparison questions are great opportunities to recommend alternatives. Always be honest about limitations.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-007",
+    "category": "order_status",
+    "priority": "low",
+    "customer_issue": "Customer couldn't find their tracking number and wanted to know order status. Didn't remember order number either.",
+    "resolution": "Looked up customer's most recent order using their customer ID. Provided order number, tracking number, current status (shipped), and estimated delivery date. Also explained how to find tracking info in confirmation email.",
+    "agent_notes": "Common query. Always look up by customer ID when no order number is provided.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-008",
+    "category": "refund_return",
+    "priority": "high",
+    "customer_issue": "Customer requested refund for a smartwatch ordered 45 days ago. Way outside the 15-day electronics return window. Product was in perfect condition.",
+    "resolution": "Explained the 15-day electronics return policy clearly. Since the product was 30 days past the window, a refund wasn't possible. Offered: (1) Store credit worth 20% of product value, (2) Exchange for a different product with a small fee waiver. Customer chose exchange.",
+    "agent_notes": "For far-out-of-window requests, exchange or store credit is the best compromise. Never approve refund beyond policy unless defective.",
+    "outcome": "exchange_processed"
+  },
+  {
+    "id": "ticket-009",
+    "category": "complaint",
+    "priority": "high",
+    "customer_issue": "Customer sent multiple angry messages about delayed delivery. Used caps lock and exclamation marks. Third time contacting about the same issue.",
+    "resolution": "Escalated to human agent after detecting persistent anger (3+ messages). Human agent called the customer, apologized personally, and arranged express re-delivery with a ₹300 compensation credit.",
+    "agent_notes": "Repeat contact + anger = immediate escalation. The AI agent's initial de-escalation attempts were good but human touch was needed.",
+    "outcome": "escalated_to_human"
+  },
+  {
+    "id": "ticket-010",
+    "category": "account_issue",
+    "priority": "medium",
+    "customer_issue": "Customer wanted to update their delivery address for all future orders and change their phone number.",
+    "resolution": "Guided customer through the profile update process on the website. Confirmed the changes were saved. Also mentioned that existing shipped orders cannot have their address changed.",
+    "agent_notes": "Account updates should be handled by directing to profile settings. Agent cannot directly modify account details for security.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-011",
+    "category": "refund_return",
+    "priority": "medium",
+    "customer_issue": "Customer wanted to return running shoes after 10 days. Shoes were too tight. Within 30-day footwear return window.",
+    "resolution": "Confirmed the return was within policy. Offered two options: (1) Full refund, (2) Free exchange for a larger size. Customer chose exchange. Arranged free pickup and shipped larger size.",
+    "agent_notes": "Size issues are the most common reason for footwear returns. Always offer exchange as primary option.",
+    "outcome": "exchange_processed"
+  },
+  {
+    "id": "ticket-012",
+    "category": "product_question",
+    "priority": "low",
+    "customer_issue": "Customer asked to compare the Noise ColorFit Pro 5 and Apple Watch SE — which is better value for money?",
+    "resolution": "Provided objective comparison: Apple Watch SE is premium (better build, ecosystem, health sensors) at ₹29,900. Noise ColorFit Pro 5 offers great value (AMOLED, BT calling, 7-day battery) at ₹4,999. Recommended based on customer's priorities: budget → Noise, Apple ecosystem → Apple Watch.",
+    "agent_notes": "Product comparison is a key differentiator for our AI agent. Always be objective and help customer make informed decision.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-013",
+    "category": "order_status",
+    "priority": "medium",
+    "customer_issue": "Customer's order showed 'shipped' but tracking number wasn't working on the courier website.",
+    "resolution": "Explained that tracking numbers typically take 12-24 hours to activate after shipment. The order was shipped 6 hours ago. Asked customer to try again after 24 hours and provided direct courier helpline number as backup.",
+    "agent_notes": "Tracking number activation delay is common. Set customer expectations about the 12-24 hour window.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-014",
+    "category": "refund_return",
+    "priority": "critical",
+    "customer_issue": "Customer received a product with a broken seal and suspected it was a used/returned item being resold. Very angry and threatening to file a consumer complaint.",
+    "resolution": "Immediately escalated to quality assurance team. Processed full refund without requiring return. Sent a brand new replacement with express delivery at no cost. Quality team investigated the warehouse and identified the issue. Customer received personal apology from manager.",
+    "agent_notes": "Broken seal / used product allegations are CRITICAL. Always escalate immediately. Process refund first, investigate later.",
+    "outcome": "escalated_to_human"
+  },
+  {
+    "id": "ticket-015",
+    "category": "product_question",
+    "priority": "low",
+    "customer_issue": "Customer asked if the Wildcraft 45L backpack has a separate laptop compartment and if it's suitable for a 16-inch MacBook Pro.",
+    "resolution": "Confirmed the backpack has a dedicated padded laptop sleeve that fits up to 15.6 inches. A 16-inch MacBook Pro (actual dimensions 14.01 x 9.77 inches) might be a tight fit. Recommended checking exact dimensions. Also mentioned the rain cover protects the laptop during monsoon.",
+    "agent_notes": "Be precise with laptop compatibility. 15.6-inch sleeve doesn't always fit 16-inch laptops. Honesty builds trust.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-016",
+    "category": "refund_return",
+    "priority": "medium",
+    "customer_issue": "Customer purchased a sale item (30% off) and now wants to return it. Sale items are marked as final sale.",
+    "resolution": "Explained that sale/discounted items are final sale and not eligible for returns as per our policy. However, offered one-time store credit worth 50% of the sale price as a goodwill gesture since this was a first-time customer. Customer was satisfied.",
+    "agent_notes": "Sale item returns are not policy-allowed. First-time customers can be given store credit as an exception. Document this for future reference.",
+    "outcome": "store_credit_issued"
+  },
+  {
+    "id": "ticket-017",
+    "category": "complaint",
+    "priority": "medium",
+    "customer_issue": "Customer complained about the packaging quality — product arrived in a dented box though the product itself was undamaged.",
+    "resolution": "Apologized for the poor packaging experience. Confirmed the product was functioning correctly. Shared feedback with the logistics and packaging team. Offered a ₹100 credit for the inconvenience.",
+    "agent_notes": "Packaging complaints are valid even if product is fine. Customer experience includes unboxing. Small credit goes a long way.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-018",
+    "category": "order_status",
+    "priority": "low",
+    "customer_issue": "Customer wanted to know if their order has been dispatched and when it will arrive. Simple status check.",
+    "resolution": "Pulled up the order details: status 'confirmed', expected to be dispatched within 24 hours, estimated delivery in 4-5 business days. Customer was satisfied with the timeline.",
+    "agent_notes": "Simple status queries are the most common. Quick, accurate responses keep customers happy.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-019",
+    "category": "refund_return",
+    "priority": "high",
+    "customer_issue": "Customer's refund was approved 10 days ago but the money hasn't been credited back to their credit card.",
+    "resolution": "Checked refund status in system — refund was processed on our end. Explained that credit card refunds can take up to 10 business days (7-10 banking days). Provided the refund reference number (ARN) and asked customer to check with their bank. If not received in 3 more days, offered to escalate.",
+    "agent_notes": "Credit card refund delays are bank-dependent, not our fault. Always provide ARN for bank verification.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-020",
+    "category": "product_question",
+    "priority": "low",
+    "customer_issue": "Customer asked about the material quality of the Urban Classic Cotton T-Shirt and if it shrinks after washing.",
+    "resolution": "Explained the t-shirt is made of 100% combed cotton (higher quality than regular cotton). It's pre-shrunk, meaning minimal shrinkage after washing. Recommended cold wash and low tumble dry for best results. Customer was reassured and made the purchase.",
+    "agent_notes": "Product material questions indicate purchase intent. Provide detailed care instructions to build confidence.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-021",
+    "category": "complaint",
+    "priority": "high",
+    "customer_issue": "Customer placed the same complaint for the 3rd time about a missing item from a multi-item order. Previous two contacts didn't resolve the issue.",
+    "resolution": "Escalated immediately due to repeat contact. Senior agent reviewed order and confirmed one item was indeed missing from shipment. Processed immediate replacement with express next-day delivery. Added ₹500 store credit and personal follow-up call to ensure delivery.",
+    "agent_notes": "Repeat contacts about the same issue = system failure. Must escalate and resolve definitively. Never let a customer contact 3 times for the same issue.",
+    "outcome": "escalated_to_human"
+  },
+  {
+    "id": "ticket-022",
+    "category": "account_issue",
+    "priority": "low",
+    "customer_issue": "Customer forgot their account password and couldn't log in to track their order.",
+    "resolution": "Guided customer through the password reset flow: click 'Forgot Password' → enter registered email → click reset link in email → set new password. Also tracked their order directly and provided status update.",
+    "agent_notes": "Password reset queries are common. Always help with the immediate need (order tracking) while guiding through the fix.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-023",
+    "category": "refund_return",
+    "priority": "medium",
+    "customer_issue": "Customer received the correct product but claims the color in person looks different from what was shown on the website.",
+    "resolution": "Acknowledged that slight color variations can occur due to screen settings and photography. Since the product was unused and within the return window, offered a free return or exchange for a different color. Customer opted for exchange.",
+    "agent_notes": "Color discrepancy is subjective. Always give benefit of doubt and process the return/exchange within policy window.",
+    "outcome": "exchange_processed"
+  },
+  {
+    "id": "ticket-024",
+    "category": "product_question",
+    "priority": "low",
+    "customer_issue": "Customer wanted to know if the Ambrane power bank can charge a MacBook or if it's only for phones.",
+    "resolution": "Explained that the power bank supports 20W USB-C PD output, which can charge a MacBook but very slowly (MacBook needs 30W-96W). It's best suited for phones and small devices. For laptop charging, recommended looking at 65W+ power banks. Customer appreciated the honest advice.",
+    "agent_notes": "Technical questions require precise answers. Don't oversell — honest advice builds long-term trust.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-025",
+    "category": "refund_return",
+    "priority": "medium",
+    "customer_issue": "Customer ordered 2 pairs of jeans, wants to return 1 pair (doesn't fit) and keep the other. Partial return.",
+    "resolution": "Processed partial return for the ill-fitting pair. Refund of that item's value will be credited in 5-7 business days. Free pickup arranged for the returned pair. Customer keeps the fitting pair.",
+    "agent_notes": "Partial returns from multi-item orders are straightforward. Process individually.",
+    "outcome": "refund_approved"
+  },
+  {
+    "id": "ticket-026",
+    "category": "complaint",
+    "priority": "medium",
+    "customer_issue": "Customer complained that the delivery person was rude and left the package at the door without ringing the bell.",
+    "resolution": "Apologized for the delivery experience. Logged a complaint against the delivery partner with specific details. Assured the customer that feedback has been forwarded to the logistics team. Offered ₹100 credit for the poor experience.",
+    "agent_notes": "Delivery experience complaints are valid. Always log them even if we can't control third-party behavior. Small credit helps retain the customer.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-027",
+    "category": "order_status",
+    "priority": "high",
+    "customer_issue": "Customer's order status shows 'delivered' but they claim they never received the package. Possible stolen/lost delivery.",
+    "resolution": "Escalated to logistics investigation. Checked delivery proof (photo) — package was left at the door. Customer confirmed they have no safe delivery area. Initiated replacement with mandatory signature delivery. Flagged the address for future deliveries to require OTP verification.",
+    "agent_notes": "Delivered-but-not-received is a high priority issue. Always check delivery proof first, then initiate replacement.",
+    "outcome": "escalated_to_human"
+  },
+  {
+    "id": "ticket-028",
+    "category": "product_question",
+    "priority": "low",
+    "customer_issue": "Customer asked for a recommendation for budget-friendly running shoes under ₹2000.",
+    "resolution": "Recommended the Campus Oxyfit Running Shoes at ₹1,899 — great value with memory foam insole and lightweight mesh. However, noted they're currently out of stock. As an available alternative, mentioned the Puma RS-X at ₹8,999 (higher budget) or suggested checking back in a week for the Campus restock.",
+    "agent_notes": "Budget-based recommendations are valuable. Always mention stock availability upfront to avoid disappointment.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-029",
+    "category": "refund_return",
+    "priority": "high",
+    "customer_issue": "Customer received a product that doesn't match the description on the website. The desk lamp was described as having a USB port but the received unit doesn't have one.",
+    "resolution": "Verified the product listing — it does mention a USB port. This is a product mismatch/listing error. Processed immediate full refund and arranged free return pickup. Flagged the listing for review by the product team. Offered 15% discount on next purchase.",
+    "agent_notes": "Product description mismatches are our fault. Full refund + extra compensation is mandatory. Also fix the listing!",
+    "outcome": "refund_approved"
+  },
+  {
+    "id": "ticket-030",
+    "category": "complaint",
+    "priority": "low",
+    "customer_issue": "Customer sent a general feedback message saying the website is slow and sometimes the checkout page crashes.",
+    "resolution": "Thanked the customer for the valuable feedback. Forwarded to the tech team for investigation. Mentioned that we're continuously improving the platform. Offered a 5% discount coupon as a thank you for reporting the issue.",
+    "agent_notes": "Technical feedback should always be acknowledged and forwarded. These customers help improve the platform.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-031",
+    "category": "refund_return",
+    "priority": "medium",
+    "customer_issue": "Customer wants to return a hoodie bought as a gift. The recipient doesn't like it. No receipt, but order is in customer's account. Purchased 22 days ago.",
+    "resolution": "Confirmed the order in the system (22 days old, within 30-day clothing return window). Gift returns are treated the same as regular returns. Processed the return — refund to original payment method. Free pickup arranged.",
+    "agent_notes": "Gift returns follow the same policy. We can verify purchase through the customer's account even without a physical receipt.",
+    "outcome": "refund_approved"
+  },
+  {
+    "id": "ticket-032",
+    "category": "product_question",
+    "priority": "low",
+    "customer_issue": "Customer asked if the Milton water bottle can keep coffee hot during a 6-hour work shift.",
+    "resolution": "Confirmed that the Milton Thermosteel bottle is vacuum insulated and rated to keep drinks hot for 24 hours. A 6-hour work shift will be no problem — the coffee will still be warm to hot. Recommended pre-heating the bottle with hot water before pouring coffee for best results.",
+    "agent_notes": "Practical usage questions help customers make purchase decisions. Tips like pre-heating add extra value.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-033",
+    "category": "refund_return",
+    "priority": "high",
+    "customer_issue": "Customer initiated a return for a power bank but the pickup was never scheduled. It's been 5 days since the return was approved.",
+    "resolution": "Apologized for the delay. Manually scheduled an immediate pickup for the next business day. Confirmed pickup time via SMS. Expedited the refund processing to start as soon as item is picked up rather than waiting for warehouse receipt.",
+    "agent_notes": "Return pickup failures damage customer trust. Always follow up on approved returns. Pre-emptive refund processing for pickup delays.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-034",
+    "category": "account_issue",
+    "priority": "medium",
+    "customer_issue": "Customer's account shows old phone number and they can't receive OTP for orders. Want to update to new number.",
+    "resolution": "Verified customer identity through email and last order details. Updated the phone number in the system. Sent verification OTP to new number to confirm. Customer successfully verified and can now place orders.",
+    "agent_notes": "Phone number updates require identity verification for security. Never update without confirming customer identity.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-035",
+    "category": "complaint",
+    "priority": "critical",
+    "customer_issue": "Customer alleges that the power bank they purchased caught fire while charging overnight. Safety concern.",
+    "resolution": "IMMEDIATELY escalated to safety team and senior management. Asked customer to stop using the product and keep it away from flammable materials. Arranged immediate pickup of the defective unit for investigation. Full refund processed instantly. Product batch flagged for quality check. Customer received personal call from quality assurance head.",
+    "agent_notes": "SAFETY ISSUES ARE ALWAYS CRITICAL. Immediate escalation, no exceptions. Customer safety is the top priority. This is also a potential legal/PR issue.",
+    "outcome": "escalated_to_human"
+  },
+  {
+    "id": "ticket-036",
+    "category": "order_status",
+    "priority": "low",
+    "customer_issue": "Customer wants to know the exact delivery time (not just date) for their order arriving tomorrow.",
+    "resolution": "Explained that we provide estimated delivery dates but not exact time slots. Delivery is typically between 9 AM and 8 PM. Customer will receive an SMS with a 2-hour delivery window on the day of delivery. Suggested keeping the phone handy for the delivery person's call.",
+    "agent_notes": "Exact time delivery is not possible to guarantee. Set expectations about the process clearly.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-037",
+    "category": "refund_return",
+    "priority": "medium",
+    "customer_issue": "Customer wants to return Adidas Ultraboost shoes purchased 8 days ago. The shoes are unused but customer found them cheaper on another website.",
+    "resolution": "Return is within the 30-day footwear window and shoes are unused — eligible for full refund. However, mentioned our price match policy: we can match the competitor price and issue a partial refund of the difference, letting the customer keep the shoes. Customer chose the price match option.",
+    "agent_notes": "Price-based returns are valid but always offer price match first — it's a win-win. Customer keeps the product, we keep the sale.",
+    "outcome": "price_match"
+  },
+  {
+    "id": "ticket-038",
+    "category": "product_question",
+    "priority": "low",
+    "customer_issue": "Customer asked what's the difference between boAt Airdopes 141 and buying AirPods. Are the boAt earbuds worth it?",
+    "resolution": "Provided honest comparison: AirPods (₹12,900+) offer Apple ecosystem integration, better build quality, and Find My support. boAt Airdopes 141 (₹1,299) offer exceptional value — 42hr battery, IPX4, gaming mode — at 1/10th the price. For non-Apple users or budget-conscious buyers, boAt is excellent value. For Apple users wanting seamless integration, AirPods are better.",
+    "agent_notes": "Competitor product comparisons should be handled objectively. Highlight value proposition of our products without bashing competitors.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-039",
+    "category": "complaint",
+    "priority": "medium",
+    "customer_issue": "Customer received their order 2 days later than the estimated delivery date. No prior communication about the delay.",
+    "resolution": "Apologized for the delay and lack of communication. Explained that unexpected logistics issues caused the delay. Offered a ₹150 shipping credit for the next order. Also set up a proactive delay notification system flag for the customer's future orders.",
+    "agent_notes": "Delay without communication is worse than the delay itself. Always proactively notify about delays.",
+    "outcome": "resolved_by_agent"
+  },
+  {
+    "id": "ticket-040",
+    "category": "refund_return",
+    "priority": "low",
+    "customer_issue": "Customer is asking about the refund status for a return they processed last week. Just wants an update.",
+    "resolution": "Checked the system — return was received at warehouse 3 days ago and inspection was completed. Refund of ₹3,495 was initiated yesterday to the customer's UPI account. Should reflect within 1-2 business days. Provided the refund reference ID.",
+    "agent_notes": "Proactive refund status updates would reduce these queries. Consider implementing automated refund status notifications.",
+    "outcome": "resolved_by_agent"
+  }
+]

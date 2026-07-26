@@ -1,0 +1,503 @@
+# 🤖 Prompt: Build a Smart Customer Support Agent
+
+> Copy-paste this entire prompt to any AI coding agent (Cursor, Claude, Gemini, etc.)
+
+---
+
+## PROJECT OVERVIEW
+
+Build a **Smart Customer Support Agent** — an agentic AI-powered customer support system for an e-commerce platform. This is NOT a simple chatbot. It is a multi-agent system that understands customer intent, takes real actions (track orders, process refunds, answer product questions), learns from past resolved tickets, detects customer sentiment, and escalates to human agents only when necessary.
+
+The system has two interfaces:
+1. **Customer Chat UI** — A real-time web chat widget where customers interact with the AI agent
+2. **Admin Dashboard** — A dashboard for the support team showing analytics, active escalations, and conversation logs
+
+---
+
+## TECH STACK
+
+| Layer | Technology |
+|---|---|
+| **Backend Framework** | FastAPI (Python) |
+| **Agent Orchestration** | LangGraph (stateful multi-agent graph) |
+| **LLM** | Google Gemini API (via `google-generativeai` SDK) — use `gemini-2.0-flash` as default model |
+| **Intent Classification & NER** | spaCy (`en_core_web_sm`) for entity extraction + LLM for intent classification |
+| **Vector Database** | ChromaDB (for RAG over products, FAQs, policies, past tickets) |
+| **Keyword Search** | BM25 via `rank_bm25` library (combined with ChromaDB for hybrid search) |
+| **Embeddings** | `sentence-transformers` (`all-MiniLM-L6-v2`) |
+| **Relational Database** | SQLite (via SQLAlchemy ORM) — for orders, customers, conversations, tickets |
+| **Frontend** | Vanilla HTML + CSS + JavaScript (no framework) |
+| **Real-time Communication** | WebSocket (FastAPI WebSocket endpoint) |
+| **Sentiment Analysis** | `transformers` pipeline (`distilbert-base-uncased-finetuned-sst-2-english`) |
+| **Environment Management** | python-dotenv for API keys |
+
+---
+
+## PROJECT STRUCTURE
+
+```
+smart-support-agent/
+├── backend/
+│   ├── main.py                    # FastAPI app entry point, CORS, mount routes
+│   ├── config.py                  # Settings, API keys, model configs
+│   ├── database.py                # SQLAlchemy engine, session, Base
+│   ├── models.py                  # SQLAlchemy ORM models
+│   ├── seed_data.py               # Seed the DB with sample customers, orders, products
+│   │
+│   ├── agents/
+│   │   ├── __init__.py
+│   │   ├── graph.py               # Main LangGraph state machine (the orchestrator)
+│   │   ├── state.py               # AgentState TypedDict definition
+│   │   ├── intent_router.py       # Intent classification + entity extraction node
+│   │   ├── order_tracker.py       # Order status lookup node
+│   │   ├── refund_agent.py        # Refund/return processing node
+│   │   ├── product_qa.py          # Product question answering node (RAG)
+│   │   ├── escalation_agent.py    # Human escalation node
+│   │   └── sentiment.py           # Sentiment analysis utility
+│   │
+│   ├── knowledge/
+│   │   ├── __init__.py
+│   │   ├── knowledge_base.py      # ChromaDB + BM25 hybrid search setup
+│   │   ├── indexer.py             # Index products, FAQs, policies into ChromaDB
+│   │   └── data/
+│   │       ├── products.json      # Sample product catalog (15-20 products)
+│   │       ├── faqs.json          # Common FAQs (20-30 entries)
+│   │       ├── policies.json      # Return, refund, shipping policies
+│   │       └── past_tickets.json  # Sample resolved tickets (30-40 entries)
+│   │
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── chat.py                # WebSocket endpoint for customer chat
+│   │   ├── admin.py               # REST endpoints for admin dashboard
+│   │   └── health.py              # Health check endpoint
+│   │
+│   └── tools/
+│       ├── __init__.py
+│       ├── order_tools.py         # DB functions: get_order, get_orders_by_customer
+│       ├── refund_tools.py        # DB functions: check_eligibility, process_refund
+│       └── ticket_tools.py        # DB functions: create_ticket, assign_ticket
+│
+├── frontend/
+│   ├── index.html                 # Customer chat page
+│   ├── admin.html                 # Admin dashboard page
+│   ├── css/
+│   │   ├── chat.css               # Chat widget styles
+│   │   └── admin.css              # Dashboard styles
+│   └── js/
+│       ├── chat.js                # WebSocket client, message rendering
+│       └── admin.js               # Dashboard data fetching, charts
+│
+├── requirements.txt
+├── .env.example                   # GEMINI_API_KEY=your_key_here
+├── README.md
+└── run.py                         # Script to seed DB + start server
+```
+
+---
+
+## DATABASE SCHEMA (SQLAlchemy Models)
+
+```python
+# models.py
+
+class Customer(Base):
+    __tablename__ = "customers"
+    id = Column(String, primary_key=True, default=lambda: str(uuid4()))
+    name = Column(String(100), nullable=False)
+    email = Column(String(100), unique=True, nullable=False)
+    phone = Column(String(15))
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+class Product(Base):
+    __tablename__ = "products"
+    id = Column(String, primary_key=True, default=lambda: str(uuid4()))
+    name = Column(String(200), nullable=False)
+    category = Column(String(50))  # electronics, clothing, footwear, accessories
+    price = Column(Float, nullable=False)
+    description = Column(Text)
+    specs = Column(Text)  # JSON string of specifications
+    in_stock = Column(Boolean, default=True)
+
+class Order(Base):
+    __tablename__ = "orders"
+    id = Column(String, primary_key=True, default=lambda: str(uuid4()))
+    order_number = Column(String(20), unique=True)  # e.g., "ORD-4521"
+    customer_id = Column(String, ForeignKey("customers.id"))
+    product_id = Column(String, ForeignKey("products.id"))
+    product_name = Column(String(200))
+    quantity = Column(Integer, default=1)
+    amount = Column(Float)
+    status = Column(String(30))  # placed, confirmed, shipped, out_for_delivery, delivered, returned, cancelled
+    tracking_number = Column(String(50))
+    ordered_at = Column(DateTime)
+    estimated_delivery = Column(DateTime)
+    delivered_at = Column(DateTime, nullable=True)
+
+class Conversation(Base):
+    __tablename__ = "conversations"
+    id = Column(String, primary_key=True, default=lambda: str(uuid4()))
+    customer_id = Column(String, ForeignKey("customers.id"))
+    channel = Column(String(20), default="web_chat")
+    status = Column(String(20), default="active")  # active, resolved, escalated
+    resolved_by = Column(String(20), nullable=True)  # agent, human
+    satisfaction_score = Column(Integer, nullable=True)  # 1-5
+    started_at = Column(DateTime, default=datetime.utcnow)
+    resolved_at = Column(DateTime, nullable=True)
+
+class Message(Base):
+    __tablename__ = "messages"
+    id = Column(String, primary_key=True, default=lambda: str(uuid4()))
+    conversation_id = Column(String, ForeignKey("conversations.id"))
+    role = Column(String(10))  # customer, agent, system
+    content = Column(Text)
+    intent = Column(String(50), nullable=True)
+    sentiment_score = Column(Float, nullable=True)  # -1.0 to 1.0
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+class Ticket(Base):
+    __tablename__ = "tickets"
+    id = Column(String, primary_key=True, default=lambda: str(uuid4()))
+    conversation_id = Column(String, ForeignKey("conversations.id"))
+    priority = Column(String(10))  # low, medium, high, critical
+    category = Column(String(50))
+    summary = Column(Text)  # AI-generated summary
+    assigned_to = Column(String(100), nullable=True)
+    status = Column(String(20), default="open")  # open, in_progress, resolved
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+class RefundRequest(Base):
+    __tablename__ = "refund_requests"
+    id = Column(String, primary_key=True, default=lambda: str(uuid4()))
+    order_id = Column(String, ForeignKey("orders.id"))
+    customer_id = Column(String, ForeignKey("customers.id"))
+    reason = Column(Text)
+    amount = Column(Float)
+    status = Column(String(20))  # pending, approved, rejected, processed
+    created_at = Column(DateTime, default=datetime.utcnow)
+```
+
+---
+
+## LANGGRAPH STATE & AGENT GRAPH
+
+### Agent State Definition
+
+```python
+# state.py
+from typing import TypedDict, Literal, Optional
+
+class AgentState(TypedDict):
+    customer_id: str
+    conversation_id: str
+    message: str                    # Current customer message
+    chat_history: list[dict]        # Full conversation history
+    intent: str                     # Classified intent
+    entities: dict                  # Extracted entities (order_id, product_name, etc.)
+    sentiment: str                  # positive, neutral, negative, angry
+    sentiment_score: float          # -1.0 to 1.0
+    agent_response: str             # Final response to send to customer
+    action_taken: str               # What action was performed (for logging)
+    needs_escalation: bool          # Whether to escalate to human
+    escalation_reason: str          # Why escalation is needed
+    retrieved_context: list[str]    # RAG results from knowledge base
+    tools_used: list[str]           # Track which tools/APIs were called
+```
+
+### LangGraph Flow
+
+```python
+# graph.py — Define the agent graph
+
+# NODES:
+# 1. classify_intent     — Analyze message, extract intent + entities
+# 2. analyze_sentiment   — Score sentiment, detect anger
+# 3. route_to_agent      — Conditional edge: route based on intent
+# 4. handle_order_status — Look up order, return tracking info
+# 5. handle_refund       — Check policy, process refund if eligible
+# 6. handle_product_qa   — RAG search over product catalog + FAQs
+# 7. handle_account      — Account-related queries
+# 8. handle_escalation   — Generate summary, create ticket, route to human
+# 9. generate_response   — Format the final customer-facing response
+# 10. check_escalation   — After any agent, check if escalation is needed
+
+# GRAPH FLOW:
+#
+# START → classify_intent → analyze_sentiment → route_to_agent
+#                                                      │
+#                          ┌───────────────┬───────────┼───────────┬──────────────┐
+#                          ▼               ▼           ▼           ▼              ▼
+#                   order_status     refund_agent   product_qa   account    escalation
+#                          │               │           │           │              │
+#                          └───────────────┴───────────┼───────────┴──────────────┘
+#                                                      ▼
+#                                              check_escalation
+#                                                      │
+#                                          ┌───────────┴───────────┐
+#                                          ▼                       ▼
+#                                  generate_response        handle_escalation
+#                                          │                       │
+#                                          ▼                       ▼
+#                                         END                     END
+
+# CONDITIONAL ROUTING (route_to_agent):
+# intent == "order_status"     → handle_order_status
+# intent == "refund_return"    → handle_refund
+# intent == "product_question" → handle_product_qa
+# intent == "account_issue"    → handle_account
+# intent == "complaint"        → handle_escalation (if sentiment is angry)
+# intent == "unknown"          → handle_escalation
+# default                      → handle_product_qa (fallback to RAG)
+
+# CONDITIONAL ROUTING (check_escalation):
+# needs_escalation == True  → handle_escalation
+# needs_escalation == False → generate_response
+```
+
+---
+
+## AGENT NODE SPECIFICATIONS
+
+### 1. Intent Router (`intent_router.py`)
+- Use Gemini LLM to classify intent from this set: `order_status`, `refund_return`, `product_question`, `account_issue`, `complaint`, `greeting`, `thanks`, `unknown`
+- Use spaCy NER to extract entities: order numbers (regex: `ORD-\d+`), product names, dates, amounts
+- Handle multi-intent: if multiple intents detected, process the primary one first
+- Include chat_history in the prompt for context-aware classification
+
+### 2. Order Tracker (`order_tracker.py`)
+- If order_number is in entities → look up that specific order
+- If no order_number → find most recent orders for the customer, pick the most likely one
+- Return: order status, tracking number, estimated delivery date
+- If order is delayed (estimated_delivery < today and status != "delivered") → proactively apologize
+
+### 3. Refund Agent (`refund_agent.py`)
+- Step 1: Find the order (from entities or recent orders)
+- Step 2: RAG search over `policies.json` to check return eligibility
+- Step 3: Check conditions — return window (15 days for electronics, 30 days for clothing), product condition
+- Step 4: If eligible → create RefundRequest with status "approved", update order status to "returned"
+- Step 5: If edge case (outside window but defective) → RAG search `past_tickets.json` for similar cases
+- Step 6: If truly ineligible → explain why politely, offer alternatives (store credit, exchange)
+
+### 4. Product QA (`product_qa.py`)
+- Hybrid search over ChromaDB (semantic) + BM25 (keyword) on product catalog + FAQs
+- Retrieve top 5 results, use LLM to synthesize a helpful answer
+- If product is in stock → include price and offer to help with purchase
+- If product is out of stock → suggest similar alternatives
+
+### 5. Escalation Agent (`escalation_agent.py`)
+- Generate a concise summary of the conversation for the human agent
+- Include: customer name, issue category, sentiment level, what the AI already tried
+- Create a Ticket in the database with appropriate priority:
+  - CRITICAL: legal threats, safety issues
+  - HIGH: angry customer (3+ messages), repeated contact about same issue
+  - MEDIUM: complex queries AI can't resolve
+  - LOW: feature requests, general feedback
+- Response to customer: empathetic acknowledgment + ETA for human follow-up
+
+### 6. Sentiment Analyzer (`sentiment.py`)
+- Use HuggingFace `pipeline("sentiment-analysis")` with `distilbert-base-uncased-finetuned-sst-2-english`
+- Map to: positive (>0.6), neutral (0.4-0.6), negative (0.2-0.4), angry (<0.2)
+- Also detect anger signals: ALL CAPS, exclamation marks, threat keywords ("legal", "complaint", "worst")
+- If angry → adjust response tone to be more empathetic and apologetic
+- If angry after 2+ messages in same conversation → flag for escalation
+
+---
+
+## KNOWLEDGE BASE SETUP (`knowledge/`)
+
+### Hybrid Search Implementation
+```python
+# knowledge_base.py
+
+class KnowledgeBase:
+    def __init__(self):
+        self.chroma_client = chromadb.PersistentClient(path="./chroma_db")
+        self.embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
+        self.collections = {
+            "products": self.chroma_client.get_or_create_collection("products"),
+            "faqs": self.chroma_client.get_or_create_collection("faqs"),
+            "policies": self.chroma_client.get_or_create_collection("policies"),
+            "past_tickets": self.chroma_client.get_or_create_collection("past_tickets"),
+        }
+        self.bm25_indexes = {}  # BM25 index per collection
+
+    def hybrid_search(self, query: str, collection_name: str, top_k: int = 5) -> list[str]:
+        """
+        Combine ChromaDB vector search + BM25 keyword search.
+        Use Reciprocal Rank Fusion (RRF) to merge results.
+        """
+        # 1. Vector search via ChromaDB
+        # 2. BM25 keyword search
+        # 3. RRF fusion: score = sum(1 / (k + rank)) for each result
+        # 4. Return top_k merged results
+        pass
+```
+
+### Sample Data Files
+
+**products.json** — 15-20 products across categories:
+- Electronics: headphones, smartwatch, wireless earbuds, power bank, tablet
+- Clothing: t-shirt, jacket, jeans, hoodie, sneakers
+- Home: backpack, water bottle, desk lamp, cushion
+- Each product has: name, category, price (INR), description, specs, stock status
+
+**faqs.json** — 20-30 common questions:
+- "How do I track my order?"
+- "What is your return policy?"
+- "How long does delivery take?"
+- "Can I change my delivery address?"
+- "Do you offer cash on delivery?"
+- etc.
+
+**policies.json** — Detailed policies:
+- Return policy: 30 days for clothing, 15 days for electronics, no returns on sale items
+- Refund policy: refund to original payment method within 5-7 business days
+- Shipping policy: free delivery above ₹499, standard delivery 3-5 days, express 1-2 days
+- Exchange policy: one free exchange per order
+
+**past_tickets.json** — 30-40 resolved tickets with:
+- Customer issue description
+- How it was resolved
+- Agent notes
+- Category and priority
+
+---
+
+## API ENDPOINTS
+
+### WebSocket — Customer Chat
+```
+WS /ws/chat/{customer_id}
+
+# Client sends:
+{ "message": "Where is my order?" }
+
+# Server sends:
+{ 
+  "type": "agent_response",
+  "message": "Your order #ORD-4521 is out for delivery...",
+  "intent": "order_status",
+  "sentiment": "neutral",
+  "action_taken": "order_lookup",
+  "timestamp": "2026-07-15T19:30:00Z"
+}
+
+# Server can also send typing indicator:
+{ "type": "typing", "status": true }
+```
+
+### REST — Admin Dashboard
+```
+GET  /api/admin/stats                    → Overall stats (total conversations, resolution rate, avg time, satisfaction)
+GET  /api/admin/conversations             → List all conversations (with filters: status, date, channel)
+GET  /api/admin/conversations/{id}        → Single conversation with all messages
+GET  /api/admin/tickets                   → Active escalation tickets
+PATCH /api/admin/tickets/{id}             → Update ticket (assign, resolve)
+GET  /api/admin/analytics/intents         → Intent distribution breakdown
+GET  /api/admin/analytics/sentiment       → Sentiment trends over time
+GET  /api/admin/analytics/resolution-rate → Auto vs human resolution over time
+```
+
+---
+
+## FRONTEND SPECIFICATIONS
+
+### Customer Chat UI (`index.html`)
+- **Design**: Modern, minimal chat widget in the bottom-right corner (like Intercom/Crisp)
+- **Color scheme**: Dark theme — background `#0f0f0f`, chat bubbles: customer `#2563eb` (blue), agent `#1e1e2e` (dark gray)
+- **Features**:
+  - Chat bubble button that expands into a chat window
+  - Real-time message display via WebSocket
+  - Typing indicator ("Agent is thinking...")
+  - Message timestamps
+  - Auto-scroll to latest message
+  - Customer can select from quick-reply buttons (e.g., "Track Order", "Request Refund")
+  - Satisfaction rating (1-5 stars) when conversation ends
+  - Customer selects their profile from a dropdown (for demo purposes, since there's no auth)
+- **Fonts**: Google Fonts — `Inter` for body text
+- **Animations**: Smooth message slide-in, typing dots animation, chat window open/close transition
+
+### Admin Dashboard (`admin.html`)
+- **Design**: Full-page dashboard with dark theme, glassmorphism cards
+- **Color scheme**: Background `#0a0a0a`, cards with `rgba(255,255,255,0.05)` + backdrop blur
+- **Layout**:
+  - **Top row**: 4 stat cards (Total Conversations, Auto-Resolved %, Avg Resolution Time, Satisfaction Score)
+  - **Middle row**: Two charts side by side
+    - Left: Intent distribution (donut/pie chart using Chart.js or vanilla canvas)
+    - Right: Resolution rate over time (line chart)
+  - **Bottom row**: Two panels
+    - Left: Active escalation tickets (priority-colored: red/yellow/green)
+    - Right: Recent conversations log (clickable to view full conversation)
+- **Fonts**: Google Fonts — `Inter`
+- **Auto-refresh**: Poll `/api/admin/stats` every 30 seconds
+
+---
+
+## SEED DATA REQUIREMENTS
+
+Create `seed_data.py` that populates the database with:
+
+**5 Customers:**
+- Aarav Sharma (aarav@email.com)
+- Priya Patel (priya@email.com)  
+- Rohit Kumar (rohit@email.com)
+- Sneha Reddy (sneha@email.com)
+- Vikram Singh (vikram@email.com)
+
+**15-20 Orders** across all customers with varied statuses:
+- Some delivered, some shipped, some delayed
+- Various products and amounts
+- Order numbers like ORD-1001, ORD-1002, etc.
+- Some orders placed 2 days ago, some 2 weeks ago, some 45 days ago (for testing return window edge cases)
+
+**Products** in INR pricing (₹500 - ₹25,000 range)
+
+---
+
+## IMPORTANT IMPLEMENTATION NOTES
+
+1. **Error handling**: Every agent node should have try/except. If an agent fails, fall back to a polite "I'm having trouble with that, let me connect you with a human" response.
+
+2. **Conversation memory**: Pass the full chat_history to the LLM at each turn so the agent understands context from earlier in the conversation.
+
+3. **Response tone**: The agent should be warm, helpful, and use emojis sparingly (1-2 per message max). Never robotic. Use the customer's name when available.
+
+4. **Streaming**: For the WebSocket, send a "typing" indicator immediately when the customer sends a message, then send the actual response when the agent graph completes.
+
+5. **Logging**: Log every agent graph execution — which nodes were visited, what tools were called, time taken. This feeds the admin dashboard analytics.
+
+6. **Environment variables**: Store GEMINI_API_KEY in `.env`. Never hardcode API keys.
+
+7. **Startup script** (`run.py`):
+   ```python
+   # 1. Create database tables
+   # 2. Seed sample data (if tables are empty)  
+   # 3. Index knowledge base into ChromaDB (if not already indexed)
+   # 4. Start FastAPI server with uvicorn
+   ```
+
+8. **README.md**: Include clear setup instructions:
+   - Clone repo
+   - Create `.env` with `GEMINI_API_KEY`
+   - `pip install -r requirements.txt`
+   - `python -m spacy download en_core_web_sm`
+   - `python run.py`
+   - Open `http://localhost:8000` for chat, `http://localhost:8000/admin` for dashboard
+
+---
+
+## DEMO SCENARIOS TO TEST
+
+After building, verify these scenarios work:
+
+1. **"Where is my order?"** (no order ID) → Agent finds most recent order, returns status
+2. **"Track order ORD-1005"** → Agent looks up specific order
+3. **"I want to return the headphones"** → Agent checks policy, processes if eligible
+4. **"Return request after 20 days for electronics"** → Agent explains policy, searches past tickets, offers alternatives
+5. **"Is the Sony headphone good for gym?"** → RAG answer from product catalog
+6. **"THIS IS TERRIBLE SERVICE!!!"** → Sentiment detection, de-escalation, potential escalation
+7. **Multi-turn**: "Track order" → (response) → "Actually can I get a refund for it?" → Agent uses conversation context
+8. **Admin dashboard shows**: correct stats, conversations, active tickets
+
+---
+
+Now build this project step by step. Start with the backend (database models → seed data → knowledge base → agent nodes → LangGraph → API routes) and then build the frontend (chat UI → admin dashboard). Make sure everything works end to end before moving on to the next component.

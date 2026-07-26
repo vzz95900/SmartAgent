@@ -1,0 +1,42 @@
+# ─── Python ───────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ─── Virtual Environment ──────────────────────────────
+venv/
+.venv/
+env/
+
+# ─── Environment Variables (SECRETS!) ─────────────────
+.env
+
+# ─── Database ─────────────────────────────────────────
+*.db
+*.sqlite3
+
+# ─── ChromaDB (vector store — regenerated on startup) ─
+chroma_db/
+
+# ─── IDE / Editor ────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.agents/
+
+# ─── OS Files ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Misc ─────────────────────────────────────────────
+*.log
+.pytest_cache/
+.mypy_cache/

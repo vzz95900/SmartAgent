@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartShop Admin Dashboard — Monitor AI agent performance, view analytics, and manage escalation tickets.">
+    <title>SmartShop Admin — Support Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/frontend/css/admin.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">🤖</span>
+            <div>
+                <h1>SmartShop</h1>
+                <span class="logo-sub">Admin Dashboard</span>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="overview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Overview
+            </a>
+            <a href="#" class="nav-item" data-section="tickets">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Tickets
+            </a>
+            <a href="#" class="nav-item" data-section="conversations">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Conversations
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="/" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13 12H3"/></svg>
+                Open Chat UI
+            </a>
+            <div class="refresh-info" id="refresh-info">Auto-refresh in <span id="refresh-timer">30</span>s</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="page-header">
+            <div>
+                <h2 id="page-title">Dashboard Overview</h2>
+                <p class="page-subtitle" id="page-subtitle">Real-time analytics and monitoring</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-refresh" id="btn-refresh" title="Refresh Now">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                    Refresh
+                </button>
+                <div class="last-updated" id="last-updated">Last updated: --</div>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <section id="section-overview" class="section active">
+            <!-- Stat Cards -->
+            <div class="stats-grid">
+                <div class="stat-card" id="stat-conversations">
+                    <div class="stat-icon blue">💬</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="val-conversations">--</span>
+                        <span class="stat-label">Total Conversations</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-resolution">
+                    <div class="stat-icon green">✅</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="val-resolution">--%</span>
+                        <span class="stat-label">Auto-Resolved</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-time">
+                    <div class="stat-icon purple">⏱️</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="val-time">--</span>
+                        <span class="stat-label">Avg Resolution (min)</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-satisfaction">
+                    <div class="stat-icon yellow">⭐</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="val-satisfaction">--</span>
+                        <span class="stat-label">Satisfaction Score</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Intent Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="intent-chart" width="300" height="300"></canvas>
+                    </div>
+                    <div class="chart-legend" id="intent-legend"></div>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Resolution Rate Trend</h3>
+                    <div class="chart-container">
+                        <canvas id="resolution-chart" width="500" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="bottom-grid">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h3>Active Escalation Tickets</h3>
+                        <span class="ticket-count" id="ticket-count">0</span>
+                    </div>
+                    <div class="panel-body" id="tickets-list">
+                        <div class="empty-state">No active tickets</div>
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h3>Recent Conversations</h3>
+                    </div>
+                    <div class="panel-body" id="conversations-list">
+                        <div class="empty-state">No conversations yet</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tickets Section -->
+        <section id="section-tickets" class="section">
+            <div class="panel-card full-width">
+                <div class="panel-header">
+                    <h3>All Escalation Tickets</h3>
+                    <div class="filter-group">
+                        <select id="ticket-filter" class="filter-select">
+                            <option value="">All Statuses</option>
+                            <option value="open">Open</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="panel-body" id="all-tickets-list">
+                    <div class="empty-state">Loading tickets...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conversations Section -->
+        <section id="section-conversations" class="section">
+            <div class="panel-card full-width">
+                <div class="panel-header">
+                    <h3>Conversation History</h3>
+                    <div class="filter-group">
+                        <select id="convo-filter" class="filter-select">
+                            <option value="">All</option>
+                            <option value="active">Active</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="escalated">Escalated</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="panel-body" id="all-conversations-list">
+                    <div class="empty-state">Loading conversations...</div>
+                </div>
+            </div>
+
+            <!-- Conversation Detail Modal -->
+            <div class="modal-overlay" id="convo-modal" style="display:none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modal-title">Conversation Detail</h3>
+                        <button class="modal-close" id="modal-close">✕</button>
+                    </div>
+                    <div class="modal-body" id="modal-messages">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/frontend/js/admin.js"></script>
+</body>
+</html>

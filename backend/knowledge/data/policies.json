@@ -1,0 +1,32 @@
+[
+  {
+    "id": "policy-return",
+    "title": "Return Policy",
+    "content": "Our return policy allows customers to return products within the specified return window from the date of delivery. Return windows vary by category:\n\n- **Clothing & Footwear**: 30 days from delivery date\n- **Electronics**: 15 days from delivery date\n- **Home & Accessories**: 20 days from delivery date\n- **Sale/Discounted Items**: Not eligible for returns (final sale)\n- **Personal Care & Hygiene Products**: Not eligible for returns\n\n**Conditions for return:**\n1. Product must be in original, unused condition\n2. All original tags, labels, and packaging must be intact\n3. Product must not be damaged by the customer\n4. Electronics must include all accessories, manuals, and original box\n5. Clothing must not have been washed, worn (except for try-on), or altered\n\n**Exception for defective products:** If a product is found to be defective or damaged on arrival, returns are accepted regardless of the return window. Customer must report within 48 hours of delivery with photographic evidence."
+  },
+  {
+    "id": "policy-refund",
+    "title": "Refund Policy",
+    "content": "Refunds are processed once the returned item is received and inspected at our warehouse.\n\n**Refund Timeline:**\n- **UPI / Wallets**: 1-3 business days\n- **Debit Cards**: 3-5 business days\n- **Credit Cards**: 5-7 business days (may take up to 10 days depending on bank)\n- **Net Banking**: 3-5 business days\n- **Cash on Delivery orders**: Refund to bank account or store credit (customer's choice)\n\n**Refund Amount:**\n- Full purchase price is refunded for eligible returns\n- Original shipping charges are refunded only if the return is due to our error (wrong item, defective product)\n- COD fee (₹50) is non-refundable\n- If a product is returned in damaged condition (customer's fault), a partial refund (up to 50% deduction) may apply\n\n**Store Credit Option:**\n- Customers can opt for store credit instead of a refund\n- Store credit is issued instantly (no processing time)\n- Store credit includes a bonus 10% extra value\n- Store credit is valid for 12 months from issue date"
+  },
+  {
+    "id": "policy-shipping",
+    "title": "Shipping Policy",
+    "content": "We strive to deliver your orders as quickly and safely as possible.\n\n**Delivery Options:**\n- **Standard Delivery**: 3-5 business days | Free on orders above ₹499 ($6 USD) | ₹49 ($0.60 USD) for orders below ₹499\n- **Express Delivery**: 1-2 business days | ₹149 ($1.80 USD) flat fee regardless of order value\n- **Same-Day Delivery**: Available in select metro cities | ₹299 ($3.60 USD) | Order must be placed before 12 PM\n\n**Delivery Coverage:**\n- We deliver across all serviceable pin codes in India\n- Remote areas may have 1-2 additional days for delivery\n- We do not currently ship internationally\n\n**Tracking:**\n- Tracking number is shared via email and SMS once order is shipped\n- Real-time tracking available through our platform\n- Delivery partner: BlueDart, Delhivery, or DTDC based on location\n\n**Failed Delivery:**\n- If delivery is attempted and customer is unavailable, a re-delivery is attempted the next business day\n- After 3 failed attempts, the package is returned to our warehouse\n- Customer is notified via SMS/email at each attempt"
+  },
+  {
+    "id": "policy-exchange",
+    "title": "Exchange Policy",
+    "content": "We offer product exchanges to ensure you get exactly what you need.\n\n**Exchange Rules:**\n- One free exchange is allowed per order\n- Exchange must be initiated within the return window (same as return policy)\n- You can exchange for a different size, color, or variant of the same product\n- Cross-product exchanges are treated as return + new order\n\n**Exchange Process:**\n1. Initiate exchange through chat or support\n2. Our pickup partner collects the original item (free pickup)\n3. Once the returned item is verified, the replacement is shipped\n4. Replacement delivery takes 3-5 business days\n\n**Price Difference:**\n- If the replacement costs more, you pay the difference\n- If the replacement costs less, the difference is refunded to your original payment method\n- No additional shipping charges for exchanges"
+  },
+  {
+    "id": "policy-cancellation",
+    "title": "Cancellation Policy",
+    "content": "Orders can be cancelled under the following conditions:\n\n- **'Placed' status**: Full cancellation with immediate refund. No charges.\n- **'Confirmed' status**: Full cancellation with refund within 24 hours.\n- **'Shipped' status**: Cannot be cancelled. Customer may refuse delivery, which will be processed as a return.\n- **'Out for Delivery' status**: Cannot be cancelled. Customer may refuse delivery.\n\n**Partial Cancellation:**\n- For multi-item orders, individual items can be cancelled if they haven't been shipped\n- Already shipped items within a multi-item order cannot be cancelled\n\n**Repeat Cancellation Policy:**\n- Customers who cancel more than 5 orders in 30 days may have their COD privilege temporarily suspended\n- This is to prevent misuse of the ordering system"
+  },
+  {
+    "id": "policy-privacy",
+    "title": "Privacy & Data Policy",
+    "content": "We take your privacy seriously and are committed to protecting your personal information.\n\n- We collect only information necessary for order processing and customer support\n- Payment information is processed through secure PCI-DSS compliant gateways\n- Conversation logs with our AI agent are stored securely and used to improve service quality\n- We do not sell or share your personal data with third parties for marketing\n- You can request deletion of your account and associated data at any time\n- All communications are encrypted using industry-standard SSL/TLS protocols"
+  }
+]

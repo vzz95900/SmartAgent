@@ -1,0 +1,200 @@
+[
+  {
+    "id": "prod-001",
+    "name": "Sony WH-1000XM5 Wireless Headphones",
+    "category": "electronics",
+    "price_inr": 24990,
+    "price_usd": 299.99,
+    "description": "Industry-leading noise cancellation with Auto NC Optimizer. Crystal clear hands-free calling with 4 beamforming microphones. Up to 30 hours battery life. Lightweight design at just 250g. Multipoint connection lets you switch between devices seamlessly. Speak-to-Chat automatically pauses music when you start talking.",
+    "specs": "Brand: Sony | Type: Over-Ear | Connectivity: Bluetooth 5.2 | Battery: 30 hours | Noise Cancellation: Yes (Auto NC Optimizer) | Weight: 250g | Driver: 30mm | Codec: LDAC, AAC, SBC | Quick Charge: 3 min = 3 hours | Foldable: Yes",
+    "tags": ["headphones", "noise cancelling", "wireless", "bluetooth", "sony", "over-ear", "music", "gym", "travel", "wfh"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-002",
+    "name": "Apple Watch SE (2nd Gen)",
+    "category": "electronics",
+    "price_inr": 29900,
+    "price_usd": 349.99,
+    "description": "Smart health monitoring with crash detection, fall detection, and heart rate alerts. Swimproof design rated to 50 meters. GPS tracking for outdoor workouts. Works with Apple Fitness+ for guided workouts.",
+    "specs": "Brand: Apple | Display: 44mm OLED Retina | Water Resistance: 50m (WR50) | Battery: 18 hours | Sensors: Heart rate, accelerometer, gyroscope, compass | Chip: S8 SiP | Connectivity: Bluetooth 5.3, Wi-Fi, GPS",
+    "tags": ["smartwatch", "apple", "health", "fitness", "gps", "heart rate", "swimming"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-003",
+    "name": "boAt Airdopes 141 Wireless Earbuds",
+    "category": "electronics",
+    "price_inr": 1299,
+    "price_usd": 15.99,
+    "description": "True wireless earbuds with massive 42 hours of total playback time. IPX4 water resistance for workouts. ENx noise cancelling technology for crystal clear calls. Low latency mode for gaming.",
+    "specs": "Brand: boAt | Type: In-Ear TWS | Battery: 42 hours total (8h + 34h case) | Water Resistance: IPX4 | Driver: 8mm | Bluetooth: 5.1 | ENx Technology: Yes | Gaming Mode: Yes",
+    "tags": ["earbuds", "wireless", "tws", "boat", "budget", "gaming", "workout", "waterproof"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-004",
+    "name": "Ambrane 20000mAh Power Bank",
+    "category": "electronics",
+    "price_inr": 1499,
+    "price_usd": 17.99,
+    "description": "20000mAh high-capacity lithium polymer power bank with 20W fast charging support. Triple output ports for charging 3 devices simultaneously. Compact design with LED indicator.",
+    "specs": "Brand: Ambrane | Capacity: 20000mAh | Fast Charging: 20W PD | Ports: 2 USB-A + 1 USB-C | Weight: 420g | Safety: BIS certified, overcharge protection | LED Indicator: Yes",
+    "tags": ["power bank", "charger", "fast charging", "portable", "travel", "usb-c"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-005",
+    "name": "Samsung Galaxy Tab A9",
+    "category": "electronics",
+    "price_inr": 12999,
+    "price_usd": 155.99,
+    "description": "8.7-inch display tablet perfect for entertainment and productivity. Expandable storage up to 1TB via microSD. Long-lasting 5100mAh battery for all-day use. Dual speakers with Dolby Atmos.",
+    "specs": "Brand: Samsung | Display: 8.7 inch TFT | Storage: 64GB (expandable to 1TB) | RAM: 4GB | Battery: 5100mAh | OS: Android 13 | Speakers: Dual with Dolby Atmos | Camera: 8MP rear, 2MP front",
+    "tags": ["tablet", "samsung", "android", "entertainment", "kids", "reading", "portable"],
+    "in_stock": false
+  },
+  {
+    "id": "prod-006",
+    "name": "Urban Classic Cotton T-Shirt",
+    "category": "clothing",
+    "price_inr": 799,
+    "price_usd": 9.99,
+    "description": "Premium 100% combed cotton t-shirt. Pre-shrunk fabric ensures it stays true to size after washing. Reinforced shoulder seams for durability. Available in 8 vibrant colors. Perfect for everyday casual wear.",
+    "specs": "Material: 100% Combed Cotton | Fit: Regular | Sizes: S, M, L, XL, XXL | Care: Machine wash cold, tumble dry low | Colors: Black, White, Navy, Red, Grey, Olive, Maroon, Mustard",
+    "tags": ["tshirt", "cotton", "casual", "daily", "men", "basic"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-007",
+    "name": "Woodland Explorer Jacket",
+    "category": "clothing",
+    "price_inr": 4599,
+    "price_usd": 54.99,
+    "description": "Water-resistant outdoor jacket with detachable hood. 6 utility pockets for carrying essentials. Windproof and breathable fabric for all-weather comfort. Ideal for trekking, hiking, and outdoor adventures.",
+    "specs": "Brand: Woodland | Material: Nylon/Polyester blend | Water Resistance: Yes | Pockets: 6 (2 chest, 2 side, 2 inner) | Hood: Detachable | Sizes: M, L, XL, XXL",
+    "tags": ["jacket", "outdoor", "waterproof", "trekking", "hiking", "woodland", "winter"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-008",
+    "name": "Levi's 511 Slim Fit Jeans",
+    "category": "clothing",
+    "price_inr": 3299,
+    "price_usd": 39.99,
+    "description": "Classic slim fit jeans with stretch comfort. Sits below waist with a slim leg for a modern silhouette. Medium indigo wash that goes with everything. 2% elastane for flexible movement.",
+    "specs": "Brand: Levi's | Fit: Slim (511) | Material: 98% Cotton, 2% Elastane | Wash: Medium Indigo | Sizes: 28, 30, 32, 34, 36, 38 | Rise: Below waist",
+    "tags": ["jeans", "levis", "slim fit", "denim", "casual", "men", "stretch"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-009",
+    "name": "Nike Sportswear Club Fleece Hoodie",
+    "category": "clothing",
+    "price_inr": 3495,
+    "price_usd": 41.99,
+    "description": "Soft brushed-back fleece hoodie with classic kangaroo pocket. Ribbed cuffs and hem for a secure fit. Relaxed fit designed for all-day layered comfort. Embroidered Swoosh logo on chest.",
+    "specs": "Brand: Nike | Material: 80% Cotton, 20% Polyester | Fit: Relaxed | Features: Kangaroo pocket, drawstring hood, ribbed cuffs | Colors: Black, Grey, Navy | Sizes: S-XXL",
+    "tags": ["hoodie", "nike", "fleece", "casual", "winter", "sportswear", "pullover"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-010",
+    "name": "Adidas Ultraboost Light Running Shoes",
+    "category": "footwear",
+    "price_inr": 16999,
+    "price_usd": 203.99,
+    "description": "Ultra-light running shoes with BOOST midsole for maximum energy return on every stride. Continental rubber outsole for superior wet and dry grip. Primeknit+ upper adapts to your foot shape for a sock-like fit.",
+    "specs": "Brand: Adidas | Type: Running | Sole: BOOST midsole | Upper: Primeknit+ | Outsole: Continental Rubber | Weight: 280g | Sizes: 6-12 UK | Drop: 10mm",
+    "tags": ["running shoes", "adidas", "ultraboost", "marathon", "gym", "jogging", "lightweight"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-011",
+    "name": "Puma RS-X Reinvention Sneakers",
+    "category": "footwear",
+    "price_inr": 8999,
+    "price_usd": 107.99,
+    "description": "Bold retro-inspired sneakers with running system cushioning technology. Chunky design with mixed material upper combining mesh, leather, and suede. Makes a statement with any casual outfit.",
+    "specs": "Brand: Puma | Type: Lifestyle/Casual | Sole: RS cushioning | Material: Mesh/Leather/Suede | Sizes: 6-11 UK | Style: Chunky retro",
+    "tags": ["sneakers", "puma", "retro", "casual", "chunky", "fashion", "streetwear"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-012",
+    "name": "Wildcraft Expedition Backpack 45L",
+    "category": "home",
+    "price_inr": 3499,
+    "price_usd": 41.99,
+    "description": "45-liter adventure backpack built for serious expeditions. Comes with included rain cover. Padded shoulder straps and adjustable hip belt distribute weight evenly. Multiple compartments with dedicated laptop sleeve up to 15.6 inches.",
+    "specs": "Brand: Wildcraft | Capacity: 45L | Material: Polyester 600D | Laptop Sleeve: Up to 15.6 inch | Rain Cover: Included | Pockets: 5 compartments | Weight: 1.2kg",
+    "tags": ["backpack", "travel", "trekking", "laptop bag", "hiking", "school", "college"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-013",
+    "name": "Milton Thermosteel Water Bottle 1L",
+    "category": "home",
+    "price_inr": 899,
+    "price_usd": 10.99,
+    "description": "Vacuum insulated stainless steel bottle that keeps drinks hot for 24 hours and cold for 24 hours. Double-wall construction prevents condensation. Leak-proof twist lid. BPA-free.",
+    "specs": "Brand: Milton | Capacity: 1 Litre | Material: Stainless Steel 304 | Insulation: Double wall vacuum (24hr hot/cold) | Weight: 350g | BPA Free: Yes | Lid: Leak-proof twist",
+    "tags": ["water bottle", "thermos", "insulated", "stainless steel", "gym", "office", "hot", "cold"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-014",
+    "name": "Philips LED Desk Lamp",
+    "category": "home",
+    "price_inr": 2499,
+    "price_usd": 29.99,
+    "description": "Adjustable LED desk lamp with 4 brightness levels and 3 color temperatures. Eye-comfort technology reduces flicker and blue light. Built-in USB charging port. Touch-sensitive controls.",
+    "specs": "Brand: Philips | Brightness: 4 levels | Color Temperature: 3000K-6500K | Power: 10W LED | Features: USB charging port, touch control | Adjustable: Multi-angle arm | Flicker-free: Yes",
+    "tags": ["desk lamp", "led", "study", "wfh", "office", "reading", "eye care", "usb"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-015",
+    "name": "SPACES Cushion Set (Pack of 5)",
+    "category": "home",
+    "price_inr": 1999,
+    "price_usd": 23.99,
+    "description": "Set of 5 premium cushion covers with soft polyester fillers. Luxurious velvet finish in complementary earthy tones. Machine washable removable covers. Perfect for living room or bedroom decor.",
+    "specs": "Brand: SPACES | Quantity: 5 pieces | Size: 16x16 inches | Material: Velvet cover, polyester filler | Care: Machine washable covers | Colors: Earthy tones (beige, brown, olive, rust, cream)",
+    "tags": ["cushion", "home decor", "living room", "velvet", "sofa", "bedroom"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-016",
+    "name": "Noise ColorFit Pro 5 Smartwatch",
+    "category": "electronics",
+    "price_inr": 4999,
+    "price_usd": 59.99,
+    "description": "1.85-inch AMOLED display smartwatch with Bluetooth calling feature. 100+ sports modes for every activity. SpO2, heart rate, and sleep monitoring. Up to 7 days battery life.",
+    "specs": "Brand: Noise | Display: 1.85 inch AMOLED | Battery: 7 days | Features: BT calling, SpO2, HR monitoring, sleep tracking | Sports Modes: 100+ | Water Resistance: IP68 | Strap: Silicone",
+    "tags": ["smartwatch", "noise", "fitness", "bluetooth calling", "amoled", "budget", "health"],
+    "in_stock": true
+  },
+  {
+    "id": "prod-017",
+    "name": "Campus Oxyfit Running Shoes",
+    "category": "footwear",
+    "price_inr": 1899,
+    "price_usd": 22.99,
+    "description": "Lightweight mesh running shoes with memory foam insole for superior comfort. EVA sole provides excellent cushioning for daily runs. Breathable upper keeps feet cool. Great value for daily gym and running.",
+    "specs": "Brand: Campus | Type: Running | Sole: EVA | Upper: Mesh | Insole: Memory foam | Sizes: 6-12 UK | Weight: 240g",
+    "tags": ["running shoes", "campus", "budget", "gym", "mesh", "lightweight", "memory foam"],
+    "in_stock": false
+  },
+  {
+    "id": "prod-018",
+    "name": "Ray-Ban Aviator Classic Sunglasses",
+    "category": "accessories",
+    "price_inr": 7990,
+    "price_usd": 95.99,
+    "description": "Iconic aviator sunglasses with polarized G-15 lenses that reduce glare while maintaining natural color perception. Classic gold metal frame with comfortable adjustable nose pads. 100% UV protection.",
+    "specs": "Brand: Ray-Ban | Lens: Polarized G-15 | Frame: Gold metal | UV Protection: 100% UVA/UVB | Size: 58mm lens | Bridge: 14mm | Temple: 135mm | Case: Included",
+    "tags": ["sunglasses", "rayban", "aviator", "polarized", "fashion", "travel", "driving", "uv protection"],
+    "in_stock": true
+  }
+]
